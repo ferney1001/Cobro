@@ -318,6 +318,12 @@ class Cuota(models.Model):
         on_delete=models.CASCADE,
         related_name='cuotas'
     )
+    
+    es_extraordinaria = models.BooleanField(
+        default=False,
+        verbose_name='Cuota extraordinaria'
+    )
+
 
     numero = models.PositiveIntegerField()
 

@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -5,14 +6,8 @@
 
 body {
     margin: 0;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
+    font-family: Arial, Helvetica, sans-serif;
     background-color: #f4f6f8;
-
     color: #1f2937;
 }
 
@@ -23,9 +18,7 @@ body {
 
 .encabezado {
     background-color: #2563eb;
-
     color: white;
-
     padding: 18px 20px;
 }
 
@@ -33,14 +26,12 @@ body {
 .encabezado-contenido {
     width: 100%;
     max-width: 620px;
-
     margin: 0 auto;
 }
 
 
 .encabezado h1 {
     margin: 0;
-
     font-size: 24px;
     font-weight: 700;
 }
@@ -53,9 +44,7 @@ body {
 .contenedor {
     width: 100%;
     max-width: 620px;
-
     margin: 0 auto;
-
     padding: 20px 16px 40px;
 }
 
@@ -66,25 +55,16 @@ body {
 
 .boton-volver {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
-
     min-height: 42px;
-
     margin-bottom: 16px;
-
     padding: 9px 14px;
-
     background-color: white;
-
     border: 1px solid #d9dee5;
     border-radius: 8px;
-
     color: #374151;
-
     text-decoration: none;
-
     font-size: 14px;
     font-weight: 600;
 }
@@ -101,11 +81,8 @@ body {
 
 .tarjeta {
     background-color: white;
-
     border: 1px solid #e1e5ea;
-
     border-radius: 12px;
-
     padding: 22px;
 }
 
@@ -116,27 +93,21 @@ body {
 
 .informacion {
     padding-bottom: 20px;
-
     margin-bottom: 22px;
-
     border-bottom: 1px solid #edf0f3;
 }
 
 
 .informacion h2 {
     margin: 0 0 5px;
-
     color: #111827;
-
     font-size: 21px;
 }
 
 
 .cliente {
     margin: 0;
-
     color: #6b7280;
-
     font-size: 15px;
 }
 
@@ -147,35 +118,25 @@ body {
 
 .aviso {
     margin-top: 18px;
-
     padding: 14px;
-
     background-color: #eff6ff;
-
     border: 1px solid #bfdbfe;
-
     border-radius: 8px;
 }
 
 
 .aviso strong {
     display: block;
-
     margin-bottom: 6px;
-
     color: #1e40af;
-
     font-size: 14px;
 }
 
 
 .aviso p {
     margin: 0;
-
     color: #475569;
-
     font-size: 13px;
-
     line-height: 1.5;
 }
 
@@ -186,27 +147,21 @@ body {
 
 .formulario {
     display: flex;
-
     flex-direction: column;
-
     gap: 18px;
 }
 
 
 .campo {
     display: flex;
-
     flex-direction: column;
-
     gap: 7px;
 }
 
 
 .campo label {
     color: #374151;
-
     font-size: 14px;
-
     font-weight: 700;
 }
 
@@ -214,19 +169,12 @@ body {
 .campo input,
 .campo select {
     width: 100%;
-
     min-height: 48px;
-
     padding: 10px 12px;
-
     background-color: white;
-
     border: 1px solid #cfd6df;
-
     border-radius: 8px;
-
     color: #111827;
-
     font-size: 16px;
 }
 
@@ -234,12 +182,8 @@ body {
 .campo input:focus,
 .campo select:focus {
     outline: none;
-
     border-color: #2563eb;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(37, 99, 235, 0.12);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 
@@ -249,15 +193,10 @@ body {
 
 .error {
     padding: 9px 11px;
-
     background-color: #fef2f2;
-
     border: 1px solid #fecaca;
-
     border-radius: 7px;
-
     color: #b91c1c;
-
     font-size: 13px;
 }
 
@@ -268,9 +207,7 @@ body {
 
 .acciones {
     display: flex;
-
     gap: 10px;
-
     margin-top: 8px;
 }
 
@@ -278,33 +215,22 @@ body {
 .boton-cancelar,
 .boton-guardar {
     flex: 1;
-
     min-height: 48px;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     padding: 10px 14px;
-
     border-radius: 8px;
-
     font-size: 15px;
-
     font-weight: 700;
-
     text-decoration: none;
-
     cursor: pointer;
 }
 
 
 .boton-cancelar {
     background-color: white;
-
     border: 1px solid #cbd5e1;
-
     color: #374151;
 }
 
@@ -316,9 +242,7 @@ body {
 
 .boton-guardar {
     background-color: #2563eb;
-
     border: none;
-
     color: white;
 }
 
@@ -330,6 +254,76 @@ body {
 
 .boton-guardar:active {
     background-color: #1e40af;
+}
+
+
+/* =========================================
+   CUOTAS EXTRAORDINARIAS
+========================================= */
+
+.seccion-extra {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+
+.seccion-extra h3 {
+    margin: 0 0 14px;
+    color: #111827;
+    font-size: 19px;
+}
+
+
+.frecuencia {
+    margin: 0 0 20px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+
+/* Campo de ayuda */
+
+.ayuda {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Mensaje de éxito verde */
+
+.seccion-extra .mensaje-exito {
+    display: block;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 14px 16px;
+
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+
+    color: #047857;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Formulario extraordinario */
+
+.seccion-extra .formulario {
+    gap: 18px;
+}
+
+
+.seccion-extra .boton-guardar {
+    width: 100%;
+}
+
+
+.seccion-extra .acciones {
+    margin-top: 4px;
 }
 
 
@@ -356,7 +350,6 @@ body {
 
     .tarjeta {
         padding: 18px;
-
         border-radius: 10px;
     }
 
@@ -374,6 +367,11 @@ body {
     .boton-cancelar,
     .boton-guardar {
         width: 100%;
+    }
+
+
+    .seccion-extra h3 {
+        font-size: 18px;
     }
 
 }

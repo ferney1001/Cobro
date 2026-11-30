@@ -332,3 +332,22 @@ class PagoForm(forms.ModelForm):
             )
 
         return monto
+
+class CuotaExtraordinariaForm(forms.Form):
+
+    valor = forms.DecimalField(
+        label='Valor de la cuota extraordinaria',
+        max_digits=12,
+        decimal_places=2,
+        min_value=Decimal('1.00'),
+        widget=forms.NumberInput(
+            attrs={
+                'type': 'number',
+                'step': '1',
+                'min': '1',
+                'inputmode': 'numeric',
+                'placeholder': 'Ingrese el valor de los intereses'
+            }
+        ),
+        help_text='Ingresa el valor que se cobrará por mora.'
+    )

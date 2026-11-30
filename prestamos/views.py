@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
@@ -9,8 +9,20 @@ from django.urls import reverse
 from django.utils import timezone
 
 from clientes.models import Cliente
-from .forms import PrestamoForm, PrestamoEditarForm, PagoForm
-from .models import Prestamo, Cuota, Pago
+
+from .forms import (
+    PrestamoForm,
+    PrestamoEditarForm,
+    CuotaExtraordinariaForm,
+    PagoForm
+)
+
+from .models import (
+    Prestamo,
+    Cuota,
+    Pago,
+    sumar_meses
+)
 from django.contrib import messages
 from decimal import Decimal
 
@@ -404,12 +416,12 @@ def editar_prestamo(request, prestamo_id):
         id=prestamo_id
     )
 
-    tiene_pagos = Cuota.objects.filter(
-        prestamo=prestamo,
-        pagos__isnull=False
+    tiene_pagos = Pago.objects.filter(
+        cuota__prestamo=prestamo
     ).exists()
 
-    if tiene_pagos or not prestamo.activo:
+    # Los préstamos inactivos siguen bloqueados.
+    if not prestamo.activo:
         return render(
             request,
             'prestamos/editar_prestamo_bloqueado.html',
@@ -419,6 +431,102 @@ def editar_prestamo(request, prestamo_id):
             }
         )
 
+    # Si ya tiene pagos, solo permitimos agregar cuotas extraordinarias.
+    if tiene_pagos:
+        cuotas = list(
+            Cuota.objects.filter(
+                prestamo=prestamo
+            ).prefetch_related('pagos').order_by('numero')
+        )
+
+        for cuota in cuotas:
+            cuota.abonado = sum(
+                (pago.monto for pago in cuota.pagos.all()),
+                Decimal('0')
+            )
+
+            cuota.pendiente = max(
+                cuota.valor - cuota.abonado,
+                Decimal('0')
+            )
+
+        if request.method == 'POST':
+            formulario_extra = CuotaExtraordinariaForm(request.POST)
+
+            if formulario_extra.is_valid():
+                with transaction.atomic():
+                    prestamo_bloqueado = Prestamo.objects.select_for_update().get(
+                        pk=prestamo.pk
+                    )
+
+                    ultima_cuota = Cuota.objects.filter(
+                        prestamo=prestamo_bloqueado
+                    ).order_by('-numero').first()
+
+                    numero_nuevo = (
+                        ultima_cuota.numero + 1
+                        if ultima_cuota
+                        else 1
+                    )
+
+                    fecha_base = (
+                        ultima_cuota.fecha_cobro
+                        if ultima_cuota
+                        else prestamo_bloqueado.fecha_primer_cobro
+                    )
+
+                    if prestamo_bloqueado.frecuencia == 'diaria':
+                        fecha_nueva = fecha_base + timedelta(days=1)
+
+                    elif prestamo_bloqueado.frecuencia == 'semanal':
+                        fecha_nueva = fecha_base + timedelta(days=7)
+
+                    elif prestamo_bloqueado.frecuencia == 'quincenal':
+                        fecha_nueva = fecha_base + timedelta(days=15)
+
+                    elif prestamo_bloqueado.frecuencia == 'mensual':
+                        fecha_nueva = sumar_meses(fecha_base, 1)
+
+                    else:
+                        formulario_extra.add_error(
+                            None,
+                            'La frecuencia del préstamo no es válida.'
+                        )
+                        fecha_nueva = None
+
+                    if fecha_nueva:
+                        Cuota.objects.create(
+                            prestamo=prestamo_bloqueado,
+                            numero=numero_nuevo,
+                            fecha_cobro=fecha_nueva,
+                            valor=formulario_extra.cleaned_data['valor'],
+                            es_extraordinaria=True
+                        )
+
+                if fecha_nueva:
+                    messages.success(
+                        request,
+                        'La cuota extraordinaria se agregó correctamente.'
+                    )
+                    return redirect(
+                        'editar_prestamo',
+                        prestamo_id=prestamo.id
+                    )
+
+        else:
+            formulario_extra = CuotaExtraordinariaForm()
+
+        return render(
+            request,
+            'prestamos/editar_prestamo_con_pagos.html',
+            {
+                'prestamo': prestamo,
+                'cuotas': cuotas,
+                'formulario_extra': formulario_extra
+            }
+        )
+
+    # Si todavía no tiene pagos, conserva la edición normal.
     if request.method == 'POST':
         formulario = PrestamoEditarForm(
             request.POST,

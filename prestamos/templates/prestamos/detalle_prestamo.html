@@ -1,3 +1,4 @@
+
 {% load static %}
 {% load formato_dinero %}
 
@@ -53,9 +54,7 @@
             </h2>
 
             <p class="subtitulo">
-
                 Préstamo #{{ prestamo.numero_prestamo }}
-
             </p>
 
 
@@ -172,7 +171,11 @@
                         href="{% url 'editar_prestamo' prestamo.id %}"
                         class="boton-editar"
                     >
-                        ✏️ Editar préstamo
+                        {% if tiene_pagos %}
+                            ⚙️ Administrar cuotas extraordinarias
+                        {% else %}
+                            ✏️ Editar préstamo
+                        {% endif %}
                     </a>
 
                 {% endif %}
@@ -205,10 +208,15 @@
 
                         <h3>
 
-                            Cuota
-                            {{ cuota.numero }}
-                            de
-                            {{ prestamo.numero_cuotas }}
+                            {% if cuota.es_extraordinaria %}
+
+                                Cuota extraordinaria #{{ cuota.numero }}
+
+                            {% else %}
+
+                                Cuota {{ cuota.numero }} de {{ prestamo.numero_cuotas }}
+
+                            {% endif %}
 
                         </h3>
 
@@ -242,17 +250,13 @@
                     <div class="info-cuota">
 
                         <span>
-
                             Fecha de cobro:
                             {{ cuota.fecha_cobro|date:"d/m/Y" }}
-
                         </span>
 
 
                         <span class="valor-cuota">
-
                             ${{ cuota.valor|dinero }}
-
                         </span>
 
                     </div>
@@ -347,21 +351,16 @@
 
 
                                         <span>
-
                                             {{ pago.fecha_hora|date:"d/m/Y" }}
-
                                         </span>
 
 
                                         <span>
-
                                             {{ pago.fecha_hora|date:"H:i" }}
-
                                         </span>
 
 
                                         <span>
-
 
                                             {% if pago.medio_pago == 'efectivo' %}
 
@@ -377,14 +376,11 @@
 
                                             {% endif %}
 
-
                                         </span>
 
 
                                         <strong>
-
                                             ${{ pago.monto|dinero }}
-
                                         </strong>
 
 
@@ -412,9 +408,7 @@
 
 
                                     <strong>
-
                                         ${{ cuota.abonado|dinero }}
-
                                     </strong>
 
 

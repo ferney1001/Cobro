@@ -1,0 +1,199 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cuotas extraordinarias - Cobro</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'prestamos/css/editar_prestamo.css' %}"
+    >
+
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <h1>Cuotas extraordinarias</h1>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <a
+            href="{% url 'detalle_prestamo' prestamo.id %}"
+            class="boton-volver"
+        >
+            ← Volver al préstamo
+        </a>
+
+        <section class="tarjeta">
+
+            <div class="informacion">
+
+                <h2>
+                    Préstamo #{{ prestamo.numero_prestamo }}
+                </h2>
+
+                <p class="cliente">
+                    {{ prestamo.cliente.nombre }}
+                    {{ prestamo.cliente.apellido }}
+                </p>
+
+                <div class="aviso">
+                    <strong>
+                        El préstamo ya tiene pagos registrados
+                    </strong>
+
+                    <p>
+                        No puedes modificar sus condiciones originales.
+                        Sin embargo, puedes agregar cuotas extraordinarias
+                        por intereses de mora sin alterar el historial.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AGREGAR CUOTA EXTRAORDINARIA -->
+
+            <div class="seccion-extra">
+
+                <h3>Agregar cuota extraordinaria</h3>
+
+                <p class="frecuencia">
+                    Frecuencia:
+                    <strong>{{ prestamo.get_frecuencia_display }}</strong>
+                </p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="mensaje-exito">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" class="formulario">
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="accion"
+                        value="agregar_cuota_extraordinaria"
+                    >
+
+                    <div class="campo">
+
+                        <label for="{{ formulario_extra.valor.id_for_label }}">
+                            Valor de los intereses por mora
+                        </label>
+
+                        {{ formulario_extra.valor }}
+
+                        {% if formulario_extra.valor.errors %}
+                            <div class="error">
+                                {{ formulario_extra.valor.errors }}
+                            </div>
+                        {% endif %}
+
+                        {% if formulario_extra.non_field_errors %}
+                            <div class="error">
+                                {{ formulario_extra.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <p class="ayuda">
+                            {{ formulario_extra.valor.help_text }}
+                        </p>
+
+                    </div>
+
+                    <div class="acciones">
+
+                        <button
+                            type="submit"
+                            class="boton-guardar"
+                        >
+                            Agregar cuota extraordinaria
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- HISTORIAL DE CUOTAS -->
+
+            <div class="informacion">
+
+                <h3>Historial de cuotas</h3>
+
+                {% for cuota in cuotas %}
+
+                    <div class="aviso">
+
+                        {% if cuota.es_extraordinaria %}
+
+                            <strong>
+                                Cuota extraordinaria #{{ cuota.numero }}
+                            </strong>
+
+                        {% else %}
+
+                            <strong>
+                                Cuota #{{ cuota.numero }}
+                            </strong>
+
+                        {% endif %}
+
+                        <p>
+                            Fecha de cobro:
+                            {{ cuota.fecha_cobro|date:"d/m/Y" }}
+                        </p>
+
+                        <p>
+                            Valor:
+                            ${{ cuota.valor|floatformat:0 }}
+                        </p>
+
+                        <p>
+                            Abonado:
+                            ${{ cuota.abonado|floatformat:0 }}
+                        </p>
+
+                        <p>
+                            Pendiente:
+                            ${{ cuota.pendiente|floatformat:0 }}
+                        </p>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No hay cuotas registradas.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
